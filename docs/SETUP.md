@@ -5,8 +5,8 @@
 You need git and [uv](https://docs.astral.sh/uv/), with Python 3.11 or newer.
 
 ```bash
-git clone <repository-url> pyultrasema
-cd pyultrasema
+git clone https://github.com/pyultrasync/sema.git
+cd sema
 uv sync --locked
 cp .env.example .env
 ```
