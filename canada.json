@@ -1,0 +1,8 @@
+{
+  "cash_bonds": ["XBB.TO", "XCB.TO", "XLB.TO", "CBO.TO", "CLF.TO", "XGGB.TO"],
+  "broad_equity": ["XIU.TO", "XIC.TO", "XEF.TO", "XWD.TO", "XEC.TO", "XSP.TO", "XUS.TO", "IVV.US", "XQQ.TO"],
+  "regions": ["EWJ.US", "XCH.TO", "XID.TO", "EWW.US", "EWY.US", "EWH.US", "EWZ.US", "EWU.US", "EWL.US", "EWG.US", "EWA.US", "EWS.US", "EWT.US", "EZA.US"],
+  "canadian_sectors": ["XEI.TO", "XDV.TO", "CDZ.TO", "CUD.TO", "XFN.TO", "XEG.TO", "XRE.TO", "XIT.TO", "XUT.TO", "XST.TO"],
+  "all_in_one": ["XEQT.TO", "XGRO.TO", "XBAL.TO", "XCNS.TO", "XINC.TO", "FIE.TO", "GGRO.TO", "GEQT.TO", "GBAL.TO", "GCNS.TO"],
+  "commodities_crypto": ["CGL.TO", "SVR.TO", "IBIT.US", "ETHA.US"]
+}

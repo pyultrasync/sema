@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 200" width="940" height="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How Sema works: daily prices, then the trend book, then the printed result</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#59636e"/>
+    </marker>
+  </defs>
+  <g fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5">
+    <rect x="10" y="20" width="260" height="160" rx="12"/>
+    <rect x="340" y="20" width="260" height="160" rx="12" stroke="#449D46" stroke-width="2.5"/>
+    <rect x="670" y="20" width="260" height="160" rx="12"/>
+  </g>
+  <g stroke="#59636e" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="276" y1="100" x2="334" y2="100"/>
+    <line x1="606" y1="100" x2="664" y2="100"/>
+  </g>
+  <g fill="#1f2328" text-anchor="middle">
+    <text x="140" y="62" font-size="20" font-weight="600">1. Prices</text>
+    <text x="800" y="62" font-size="20" font-weight="600">3. Printed result</text>
+    <text x="470" y="62" font-size="20" font-weight="600">2. Trend book</text>
+  </g>
+  <g fill="#59636e" text-anchor="middle" font-size="15">
+    <text x="140" y="98">Daily closes for 17 ETFs</text>
+    <text x="140" y="122">Yahoo Finance via yfinance,</text>
+    <text x="140" y="146">or your own data key</text>
+    <text x="470" y="98">Month-end closes</text>
+    <text x="470" y="122">12-month trend: LONG or SHORT</text>
+    <text x="470" y="146">sized by risk, capped per fund</text>
+    <text x="800" y="98">Date and price source</text>
+    <text x="800" y="122">One line per fund, with weight</text>
+    <text x="800" y="146">Exposure by asset class</text>
+  </g>
+</svg>
