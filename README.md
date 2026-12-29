@@ -86,6 +86,8 @@ A weight is the share of the book in that fund: positive for LONG, negative for 
 You need git, [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer. In a clone of this
 repository:
 
+Not on PyPI. The package named sema there is a different project. Install from this repository.
+
 ```bash
 uv sync --locked
 uv run python -m ai_sema trend-book
@@ -130,7 +132,7 @@ Set up Sema in this folder and print one trend book.
 
 1. Check that git, uv and Python 3.11 or later are available. If one is missing, say so and stop.
 2. Read README.md and show me the commands you will run. Run nothing before my yes.
-3. Install exactly as the README says: uv sync --locked
+3. Install exactly as the README says: uv sync --locked. Sema is not on PyPI; never run pip install sema, which is a different project.
 4. Run: uv run python -m ai_sema trend-book
 5. Show me the output as printed, and tell me which price source it names.
 
