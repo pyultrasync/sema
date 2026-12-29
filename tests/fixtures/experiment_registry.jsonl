@@ -1,0 +1,2 @@
+{"config_digest": "b704263d0436b723bf7d63a892f85ce442ac4c77621cfed958e63fd54a8b9366", "data_snapshot_id": "snapshot-fixture-a", "format_version": 1, "hypothesis_id": "H-fixture-001", "metrics": {"sharpe": 0.5, "t_stat": 1.2}, "repository_commit": "038a4f6", "verdict": "rejected"}
+{"config_digest": "3db188f419b42f94ad545894f93b9c892beb2ba12113e40b8a338a3fba7ac2c8", "data_snapshot_id": "snapshot-fixture-b", "format_version": 1, "hypothesis_id": "H-fixture-002", "metrics": {"sharpe": 1.1, "t_stat": 2.4}, "repository_commit": "038a4f6", "verdict": "inconclusive"}

@@ -1,0 +1,29 @@
+# Where the contents of every tracked data file came from. Data means any tracked file that is
+# not source code (.py), documentation (.md) or a project configuration file named in
+# tests/test_tracked_data_origins.py, which reads this list and fails on any gap.
+#
+# Accepted origins:
+#   seed-generated  produced by a script from a fixed random seed
+#   hand-typed      typed by hand, or computed by this repository's code from hand-typed values
+#   public-symbols  public symbols and dates, no prices
+#   vendor-summary  summary figures measured once from vendor data, no prices
+# A file holding vendor prices is "vendor-prices", which always fails: it may not be committed.
+
+# Ticker symbols by category, read by ai_sema/canada.py.
+"canada.json" = "public-symbols"
+
+# Two invented records, H-fixture-001 and H-fixture-002.
+"tests/fixtures/experiment_registry.jsonl" = "hand-typed"
+
+# Expected result for the records typed in tests/test_pnl.py, and that file's SHA-256.
+"tests/fixtures/pnl_golden.json" = "hand-typed"
+"tests/fixtures/pnl_golden.sha256" = "hand-typed"
+
+# Code output for the synthetic rows typed in tests/test_panel_build_lock.py.
+"tests/fixtures/return_panel_lock.json" = "hand-typed"
+"tests/fixtures/sep_export_parse_lock.json" = "hand-typed"
+
+# README pictures: the product logo and the how-it-works diagram, drawn by hand; they hold no data.
+"docs/assets/sema.svg" = "hand-typed"
+"docs/assets/how-it-works-light.svg" = "hand-typed"
+"docs/assets/how-it-works-dark.svg" = "hand-typed"

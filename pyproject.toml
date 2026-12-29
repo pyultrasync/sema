@@ -1,0 +1,38 @@
+[project]
+name = "ai-sema"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "yfinance",
+    "pandas",
+    "python-telegram-bot",
+    "python-dotenv",
+    "hmmlearn>=0.3.3",
+    "xgboost>=2.0",
+    "feedparser>=6.0.12",
+    "boto3",
+    "nasdaq-data-link>=1.0.4",
+    "scikit-learn>=1.3",
+    "click>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ai_sema", "ai_sema.commands", "telegram_bot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not acceptance' -n 4 --dist loadfile"
+markers = [
+    "acceptance: owner-value acceptance battery (honesty-over-hype doneness gate); deselected from the default run via addopts, run explicitly with `pytest -m acceptance`",
+    "slow: slow test tier, assigned centrally in tests/conftest.py; deselected from the default run, run with `pytest -m slow` (its own CI job) or by naming a slow test or file explicitly",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-xdist>=3.8.0",
+]

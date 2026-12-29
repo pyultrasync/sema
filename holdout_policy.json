@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "policy": {
+    "periods": [
+      {"name": "forward", "start": "2026-11-01", "end": "2027-10-31", "hypothesis": null},
+      {"name": "stock-momentum-basket-final", "start": "2018-01-01", "end": "2026-10-31", "hypothesis": "stock-momentum-basket"}
+    ],
+    "development": [
+      {"name": "learned-ranker-development", "start": "2018-01-01", "end": "2026-10-31", "hypothesis": "learned-ranker"}
+    ],
+    "held_out_tickers": []
+  }
+}
