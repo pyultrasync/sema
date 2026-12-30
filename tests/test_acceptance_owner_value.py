@@ -1,7 +1,7 @@
 """Owner-value acceptance battery ("honesty over hype").
 
 Executable acceptance scenarios encoding the three owner-value criteria from the
-project ethos (README.md): (1) exactly one edge is surfaced as VALIDATED, (2) every
+setup guide (docs/SETUP.md): (1) exactly one edge is surfaced as VALIDATED, (2) every
 other signal/model is labeled EXPERIMENTAL or UNVALIDATED, (3) each model reports its
 own out-of-sample skill rather than an in-sample number.
 

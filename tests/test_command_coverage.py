@@ -1,4 +1,4 @@
-"""Every command in the bot's help menu is in the owner-value contract and the README."""
+"""Every command in the bot's help menu is in the owner-value contract and the setup guide."""
 import re
 from pathlib import Path
 
@@ -15,7 +15,7 @@ from ai_sema.owner_value_contract import (
 )
 from telegram_bot.formatting import format_help
 
-README = (Path(__file__).parent.parent / "README.md").read_text(encoding="utf-8")
+GUIDE = (Path(__file__).parent.parent / "docs" / "SETUP.md").read_text(encoding="utf-8")
 BOOKKEEPING_PREFIX = "Bookkeeping commands, which carry no validation label: "
 
 
@@ -56,35 +56,35 @@ def _commands(cell):
     return tuple(span.split()[0] for span in re.findall(r"`([^`]+)`", cell))
 
 
-def _table_commands(readme):
-    return {c for row in _rows(readme, "## Telegram commands") for c in _commands(row[0])}
+def _table_commands(guide):
+    return {c for row in _rows(guide, "## 5. Bot commands") for c in _commands(row[0])}
 
 
 def _contract_commands(entries):
     return {c for entry in entries for c in entry["commands"]} | set(BOOKKEEPING_COMMANDS)
 
 
-def _check(help_text, entries, readme):
+def _check(help_text, entries, guide):
     menu = _menu_commands(help_text)
     problems = [
         f"{c} missing from the owner-value contract"
         for c in sorted(menu - _contract_commands(entries))
     ] + [
-        f"{c} missing from the README command table"
-        for c in sorted(menu - _table_commands(readme))
+        f"{c} missing from the guide's command table"
+        for c in sorted(menu - _table_commands(guide))
     ]
     assert not problems, "; ".join(problems)
 
 
-def _failure(help_text, entries, readme):
+def _failure(help_text, entries, guide):
     """First line of the message _check fails with (pytest may append lines)."""
     with pytest.raises(AssertionError) as excinfo:
-        _check(help_text, entries, readme)
+        _check(help_text, entries, guide)
     return str(excinfo.value).splitlines()[0]
 
 
 def test_every_menu_command_is_in_both_documents():
-    _check(format_help(), owner_value_contract(), README)
+    _check(format_help(), owner_value_contract(), GUIDE)
 
 
 def test_planted_omissions_are_reported_by_name():
@@ -93,18 +93,18 @@ def test_planted_omissions_are_reported_by_name():
     with_entry = entries + [
         {"name": "planted", "status": UNVALIDATED, "commands": ("planted",)}
     ]
-    with_row = README.replace("| `track` |", "| `planted <id>` | A new command |\n| `track` |", 1)
+    with_row = GUIDE.replace("| `track` |", "| `planted <id>` | A new command |\n| `track` |", 1)
 
     _check(help_text, with_entry, with_row)
     assert _failure(help_text, entries, with_row) == "planted missing from the owner-value contract"
-    assert _failure(help_text, with_entry, README) == "planted missing from the README command table"
+    assert _failure(help_text, with_entry, GUIDE) == "planted missing from the guide's command table"
 
 
 def test_track_is_not_hidden_by_untrack():
-    assert README.count("| `track` |") == 1
-    readme = README.replace("| `track` |", "| `untrack` |")
-    message = _failure(format_help(), owner_value_contract(), readme)
-    assert message == "track missing from the README command table"
+    assert GUIDE.count("| `track` |") == 1
+    guide = GUIDE.replace("| `track` |", "| `untrack` |")
+    message = _failure(format_help(), owner_value_contract(), guide)
+    assert message == "track missing from the guide's command table"
 
 
 def test_menu_extraction_reads_embedded_commands_and_refuses_an_empty_menu():
@@ -115,12 +115,12 @@ def test_menu_extraction_reads_embedded_commands_and_refuses_an_empty_menu():
         _menu_commands("• <id>")
 
 
-def test_readme_contract_section_matches_the_contract():
-    heading = "## Owner-value contract"
-    documented = {row[0]: (row[1], _commands(row[2])) for row in _rows(README, heading)}
+def test_guide_contract_section_matches_the_contract():
+    heading = "## 8. Owner-value contract: what the labels mean"
+    documented = {row[0]: (row[1], _commands(row[2])) for row in _rows(GUIDE, heading)}
     assert documented == {e["name"]: (e["status"], e["commands"]) for e in owner_value_contract()}
 
-    lines = [line for line in README.splitlines() if line.startswith(BOOKKEEPING_PREFIX)]
+    lines = [line for line in GUIDE.splitlines() if line.startswith(BOOKKEEPING_PREFIX)]
     assert len(lines) == 1
     assert _commands(lines[0]) == BOOKKEEPING_COMMANDS
 

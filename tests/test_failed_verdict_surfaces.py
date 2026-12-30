@@ -19,12 +19,12 @@ BASKET = "stock-momentum-basket"
 LINE = "experiment: no result is published"
 TODAY = datetime.date(2026, 12, 14)
 BOT_PLACES = ("status reply", "stock-basket reply", "stock-basket reply without a current basket")
-PLACES = ("readme contract table", *BOT_PLACES)
+PLACES = ("guide contract table", *BOT_PLACES)
 
 
 def _text(place, tmp_path):
-    if place == "readme contract table":
-        return (ROOT / "README.md").read_text(encoding="utf-8")
+    if place == "guide contract table":
+        return (ROOT / "docs" / "SETUP.md").read_text(encoding="utf-8")
     if place == "status reply":
         return format_status()
     path = tmp_path / "stock-basket.json"
@@ -44,8 +44,8 @@ def _between(text, start, end):
 
 def _check(place, text):
     """The single check of one place: the basket's own row or line carries the no-result line."""
-    if place == "readme contract table":
-        rows = _between(text, "## Owner-value contract", "## ")
+    if place == "guide contract table":
+        rows = _between(text, "## 8. Owner-value contract", "## ")
         found = any(r.startswith(f"| {BASKET} |") and f"| {LINE} |" in r for r in rows)
     elif place == "status reply":
         found = f"{ovc.EXPERIMENTAL}: {BASKET} — {LINE}" in text.splitlines()
