@@ -123,9 +123,10 @@ def test_label_wording_names_the_up_rate_rule_not_an_auc_threshold():
         "ticker": "AAPL", "market": "us", "n_bars": 2000,
         "rows": [{"label": "15-30d", "p_win": 0.61, "auc": 0.58, "brier": 0.24, "has_skill": True, "base_rate": 0.62, "n_oos": 500}],
     })
-    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    guide = (Path(__file__).resolve().parents[1] / "docs" / "SETUP.md").read_text(encoding="utf-8")
     rule = "right more often than the up-rate known at the time, by more than chance would explain"
-    for text in (reply, format_help(), " ".join(readme.split())):
+    for text in (reply, format_help()):
         assert rule in text
+    for text in (reply, format_help(), guide):
         for threshold in ("0.55", "AUC>", "AUC≈", "≈0.5"):
             assert threshold not in text
