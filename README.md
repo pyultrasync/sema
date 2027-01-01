@@ -22,7 +22,8 @@ real estate, sets the size of each position, and prints the list. That list is c
 For example, a gold fund that costs more than it did 12 months ago is LONG, and one that costs less
 is SHORT. Sema places no orders.
 
-It is for people who study trend following and want readable Python code to run and change.
+It is for people who study trend following and want readable code to run and change. One command prints a
+book with no account and no key.
 
 ## Example
 
@@ -110,18 +111,23 @@ paid data key. The bot's `status` reply calls the trend book VALIDATED: that is 
 label, not evidence. The [setup guide](https://github.com/pyultrasync/sema/blob/main/docs/SETUP.md) covers
 [every command](https://github.com/pyultrasync/sema/blob/main/docs/SETUP.md#5-bot-commands).
 
-## Limits
+## Risks
 
 - The positions can add up to twice your capital, and some are short. Following the book would mean
   borrowing, and losses can be larger than what you put in.
-- The backtest needs a paid Sharadar key, so you cannot check the book's history without one.
-- The book uses completed months, so it does not react to moves within a month.
-- Yahoo Finance can fail or return gaps. A fund with missing months is left out of the book.
-- Books, fetched prices and budgets are stored on your machine in `state/`.
 - Keys and tokens belong in `.env`, which git ignores. Never commit that file.
 
-Sema's output is not a recommendation to buy or sell any security. Any decision you make with it, and
-any loss, is your own.
+Sema's output is not a recommendation to buy or sell any security. Any decision, and any loss, is your own.
+
+## Where it can improve
+
+- **Backtest.** It needs a paid Sharadar key, so you cannot check the book's history without one.
+- **Free prices.** Yahoo Finance can fail or return gaps. A fund with missing months is left out.
+
+A free price source whose terms allow this use would help with both.
+
+By design, the book ignores moves within a month. Books, fetched prices and budgets are stored on your
+machine in `state/`.
 
 ## Help
 
